@@ -113,7 +113,7 @@ AFM
 
 	:author: Pablo Ibáñez-Freire
 
- Atomic Force Microscopy (AFM) model extension for simulating AFM experiments. This extension add an interaction between a particle (the tip) and other set of particles (the sample). The interaction between the tip and the sample is modeled as a Lennard-Jones potential. The tip is modeled as a spherical particle with a spring attached to it.
+ Atomic Force Microscopy (AFM) model extension for simulating AFM experiments. This extension add an interaction between a particle (the tip) and other set of particles (the sample). The interaction between the tip and the sample is modeled as a Lennard-Jones potential. The tip is modeled as a spherical particle with a spring attached to it. Optionally, the tip is a cone that ends in that sphere.
 
 .. list-table:: Required Parameters
 	:header-rows: 1
@@ -153,6 +153,14 @@ AFM
 	  - Description
 	  - Type
 	  - Default
+	* - tipShape
+	  - Shape of the tip, spherical or sphericallyBluntedConic
+	  - str
+	  - spherical
+	* - tipAngle
+	  - Half-angle of the cone in radians, only for sphericallyBluntedConic
+	  - float
+	  - 
 	* - indentationStartStep
 	  - Simulation step to start indentation
 	  - int

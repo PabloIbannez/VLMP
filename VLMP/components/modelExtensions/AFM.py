@@ -8,10 +8,12 @@ class AFM(modelExtensionBase):
                        This extension add an interaction between a particle (the tip) and other set of
                        particles (the sample). The interaction between the tip and the sample is modeled
                        as a Lennard-Jones potential. The tip is modeled as a spherical particle with a
-                       spring attached to it.",
+                       spring attached to it. Optionally, the tip is a cone that ends in that sphere.",
         "parameters": {
             "K": {"description": "Spring constant for the AFM cantilever", "type": "float", "default": null},
             "Kxy": {"description": "Lateral spring constant", "type": "float", "default": null},
+            "tipShape": {"description": "Shape of the tip, spherical or sphericallyBluntedConic", "type": "str", "default": "spherical"},
+            "tipAngle": {"description": "Half-angle of the cone in radians, only for sphericallyBluntedConic", "type": "float", "default": null},
             "epsilon": {"description": "Energy parameter for tip-sample interaction", "type": "float", "default": null},
             "sigma": {"description": "Distance parameter for tip-sample interaction", "type": "float", "default": null},
             "tipVelocity": {"description": "Velocity of the AFM tip", "type": "float", "default": null},
@@ -42,6 +44,7 @@ class AFM(modelExtensionBase):
     availableParameters = {"epsilon",
                            "sigma",
                            "K","Kxy",
+                           "tipShape","tipAngle",
                            "tipVelocity",
                            "indentationStartStep",
                            "indentationBackwardStep"}
@@ -66,6 +69,18 @@ class AFM(modelExtensionBase):
 
         K   = params["K"]
         Kxy = params["Kxy"]
+
+        tipShape = params.get("tipShape","spherical")
+        tipAngle = params.get("tipAngle",None)
+
+        if tipShape not in ["spherical","sphericallyBluntedConic"]:
+            self.logger.error(f"AFM model extension, tip shape {tipShape} not available, "
+                               "available shapes are: spherical, sphericallyBluntedConic")
+            raise Exception("Tip shape not available")
+
+        if (tipShape == "sphericallyBluntedConic") != (tipAngle is not None):
+            self.logger.error("AFM model extension, tipAngle must be given for the sphericallyBluntedConic tip, and only for it")
+            raise Exception("Tip shape and tip angle not compatible")
 
         tipVelocity = params["tipVelocity"]
 
@@ -96,6 +111,13 @@ class AFM(modelExtensionBase):
 
         extension[name]["labels"] = ["idSet_i","idSet_j","epsilon","sigma","K","Kxy","tipVelocity","startChipPosition","indentationStartStep","indentationBackwardStep"]
         extension[name]["data"]   = [[tipIds,sampleIds,epsilon,sigma,K,Kxy,tipVelocity,startChipPosition,indentationStartStep,indentationBackwardStep]]
+
+        if tipShape == "sphericallyBluntedConic":
+            extension[name]["type"] = ["AFM","SphericallyBluntedConicTip"]
+            #After K and Kxy
+            index = extension[name]["labels"].index("Kxy")+1
+            extension[name]["labels"].insert(index,"tipAngle")
+            extension[name]["data"][0].insert(index,tipAngle)
 
         ############################################################
 

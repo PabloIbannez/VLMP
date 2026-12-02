@@ -43,6 +43,10 @@ class HighThroughputAFM(VLMP.VLMP):
         self.K   = parameters["AFM"]["K"]
         self.Kxy = parameters["AFM"]["Kxy"]
 
+        #The shape is common to all the samples, different shapes can not be in the same batch
+        self.tipShape = parameters["AFM"].get("tipShape","spherical")
+        self.tipAngle = parameters["AFM"].get("tipAngle",None)
+
         self.epsilon = parameters["AFM"]["epsilon"]
         self.sigma   = parameters["AFM"]["sigma"]
 
@@ -209,6 +213,7 @@ class HighThroughputAFM(VLMP.VLMP):
 
 
         allParameters = ["K", "Kxy",
+                         "tipAngle",
                          "epsilon",
                          "sigma",
                          "tipVelocity",
@@ -268,6 +273,8 @@ class HighThroughputAFM(VLMP.VLMP):
 
             K_smp   = self.K[index]
             Kxy_smp = self.Kxy[index]
+
+            tipAngle_smp = self.tipAngle[index]
 
             epsilon_smp = self.epsilon[index]
             sigma_smp   = self.sigma[index]
@@ -346,6 +353,8 @@ class HighThroughputAFM(VLMP.VLMP):
             #Add AFM
 
             sim["modelExtensions"].append({"type":"AFM","parameters":{"K":K_smp,"Kxy":Kxy_smp,
+                                                                      "tipShape":self.tipShape,
+                                                                      "tipAngle":tipAngle_smp,
                                                                       "epsilon":epsilon_smp,
                                                                       "sigma":sigma_smp,
                                                                       "tipVelocity":tipVelocity_smp,
