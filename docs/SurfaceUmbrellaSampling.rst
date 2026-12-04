@@ -122,7 +122,7 @@ Customizing Your Experiment
 The SurfaceUmbrellaSampling experiment is flexible and can be customized:
 
 - **Window Parameters**: Adjust number of windows, range, and spring constants to suit your system.
-- **Simulation Model**: Use different models for your molecule (e.g., SOP, SBCG, or custom models).
+- **Simulation Model**: Use different models for your molecule (e.g., SOP, AdaptiveCG, or custom models).
 - **Integration Scheme**: Modify integrator type and parameters as needed.
 - **Output and Analysis**: Configure measurement intervals and output formats to suit your needs.
 

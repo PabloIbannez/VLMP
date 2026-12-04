@@ -177,7 +177,7 @@ Advanced Usage
 
 For more complex scenarios, you can:
 
-- Use different models for your samples (e.g., SOP, SBCG, or custom models).
+- Use different models for your samples (e.g., SOP, AdaptiveCG, or custom models).
 - Implement custom analysis routines by extending the `AnalysisAFM` class.
 - Integrate with other VLMP components for more sophisticated simulations.
 
